@@ -165,7 +165,7 @@ const PROPERTIES = [
     featured: false,
     daysAgo: 0,
     detailUrl: "property-stjoseph.html",
-    comingSoon: true,
+    priceOnRequest: true,
   },
   {
     id: 8,
