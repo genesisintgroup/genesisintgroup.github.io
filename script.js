@@ -8,6 +8,7 @@ const CARD_STRINGS = {
     forRent: "For Rent",
     sold: "Sold",
     comingSoon: "Coming Soon",
+    onRequest: "Contact for price",
     viewDetails: "View details →",
     sqftLand: "sq ft land",
     acres: "acres",
@@ -23,6 +24,7 @@ const CARD_STRINGS = {
     forRent: "En alquiler",
     sold: "Vendida",
     comingSoon: "Próximamente",
+    onRequest: "Precio a consultar",
     viewDetails: "Ver detalles →",
     sqftLand: "pies² de terreno",
     acres: "acres",
@@ -147,7 +149,7 @@ const PROPERTIES = [
     featured: false,
     daysAgo: 0,
     detailUrl: "property-tobago.html",
-    comingSoon: true,
+    priceOnRequest: true,
   },
   {
     id: 7,
@@ -164,6 +166,42 @@ const PROPERTIES = [
     daysAgo: 0,
     detailUrl: "property-stjoseph.html",
     comingSoon: true,
+  },
+  {
+    id: 8,
+    title: "Signal Hill Two-Storey Residence",
+    type: "House",
+    status: "sale",
+    price: 0,
+    beds: 4,
+    baths: 4,
+    city: "Signal Hill, Tobago, Trinidad and Tobago",
+    country: "Trinidad and Tobago",
+    land: 6540,
+    photo: "images/signalhill-hero.jpeg",
+    isPhotoImage: true,
+    featured: false,
+    daysAgo: 0,
+    detailUrl: "property-signalhill.html",
+    priceOnRequest: true,
+  },
+  {
+    id: 9,
+    title: "Whim Three-Storey Residence with Pool",
+    type: "House",
+    status: "sale",
+    price: 0,
+    beds: 4,
+    baths: 5,
+    city: "Whim, Tobago, Trinidad and Tobago",
+    country: "Trinidad and Tobago",
+    land: 9835,
+    photo: "images/plymouth-hero.jpeg",
+    isPhotoImage: true,
+    featured: false,
+    daysAgo: 0,
+    detailUrl: "property-whim.html",
+    priceOnRequest: true,
   },
 ];
 
@@ -192,10 +230,12 @@ function renderCard(p) {
     ? s.sold
     : p.comingSoon
     ? s.comingSoon
+    : p.priceOnRequest
+    ? s.onRequest
     : p.priceDisplay
     ? p.priceDisplay
     : p.status === "rent" ? `${currency(p.price)}<span>${s.perMonth}</span>` : currency(p.price);
-  const priceClass = p.sold ? " sold" : p.comingSoon ? " coming-soon" : "";
+  const priceClass = p.sold ? " sold" : p.comingSoon ? " coming-soon" : p.priceOnRequest ? " on-request" : "";
   const badgeLabel = p.sold ? s.sold : p.status === "sale" ? s.forSale : s.forRent;
   const badgeClass = p.sold ? "sold" : p.status;
   const photoInner = p.isPhotoImage
@@ -251,8 +291,8 @@ function applyFilters() {
   });
 
   switch (state.sort) {
-    case "price-asc": list.sort((a, b) => a.price - b.price); break;
-    case "price-desc": list.sort((a, b) => b.price - a.price); break;
+    case "price-asc": list.sort((a, b) => (a.price || Infinity) - (b.price || Infinity)); break;
+    case "price-desc": list.sort((a, b) => (b.price || -1) - (a.price || -1)); break;
     case "beds-desc": list.sort((a, b) => b.beds - a.beds); break;
     case "newest": list.sort((a, b) => a.daysAgo - b.daysAgo); break;
     default: list.sort((a, b) => (b.featured === a.featured ? 0 : b.featured ? 1 : -1));

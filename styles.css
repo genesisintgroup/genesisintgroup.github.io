@@ -1384,3 +1384,8 @@ h1, h2 { letter-spacing: -.02em; }
 .adv-alt { display: flex; gap: .6em; margin-top: 1em; }
 .adv-alt .btn { flex: 1; }
 @media (max-width: 760px) { .adv-person .btn-wa { width: 100%; } }
+
+
+/* price shown as "Contact for price" */
+.card-price.on-request { font-size: 1.05rem; color: var(--accent); }
+.hero-quickfacts .qf-price.on-request { color: var(--accent); font-size: 1.4rem; }
